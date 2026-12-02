@@ -66,15 +66,39 @@
             <fieldset>
                 <legend>Perfil</legend>
 
+                <p>Gênero:</p>
                 <!-- texto ficando APÓS o input agora, pois o formato de exibição desejado agora é: input (bolinha de seleção que o tipo RADIO nos entrega) e depois o texto-->
-                <!-- tag value permite que seja atribuito um VALOR diretamente à aquele campo, logo, quando for acionado o botão do tipo submit deste formulário e o input abaixo do tipo radio estiver SELECIONADO, o valor que será passado para o backend/URL será: userGender = Feminino, caso tenha ouro valor, será passado o outro valor (userGender pois é o name deste input abaixo -->
+                <!-- tag value permite que seja atribuito um VALOR diretamente à aquele campo, logo, quando for acionado o botão do tipo submit deste formulário e o input abaixo do tipo radio estiver SELECIONADO, o valor que será passado para o backend/URL será: userGender = Feminino, caso tenha ouro valor, será passado o outro valor (userGender, pois é o name deste input abaixo) -->
                 <label>
                     <input type="radio" name="userGender" value="Feminino">
                     Feminino
                 </label>
+
+                <label>
+                    <input type="radio" name="userGender" value="Masculino">
+                    Masculino
+                </label>
+
+                <label>
+                    <input type="radio" name="userGender" value="NotInformed">
+                    Prefino não informar
+                </label>
+                <br>
+                <label>
+                    Estado Civil:
+                    <!-- lista suspensa (pois é uma 'lista flutuante) que o select nos permite construir-->
+                    <select name="maritalStatus" id="maritalStatus">
+                        <!-- texto que será apresentado, meramente ilustrativo para induzir o usuário a clicar aqui e selecionar uma das opções que consideramos 'válidas' (casado, solteiro...), caso ele deixe marcado nesta 'opção' com o atributo value em 'notInformed' seja enviada por este formulário quando o botão do tipo submit for clicado no final do formulário, saberemos que o usuário não colocou a opção desejada e faremos o tratamento disso no back-end e devolveremos uma resposta para o front -->
+                        <option value="notInformed">Selecione...</option>
+                        <option value="casado">Casado</option>
+                        <option value="solteiro">Solteiro</option>
+                        <option value="divorciado">Divorciado</option>
+                        <option value="uniaoEstavel">União estável</option>
+                    </select>
+                </label>
             </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
-            <button type="submit"></button>
+            <button type="submit">Enviar</button>
         </form>
     </section>
 </main>
