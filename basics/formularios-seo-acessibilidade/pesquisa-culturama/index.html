@@ -29,36 +29,38 @@
                 <!-- que aparecerá no HTML como um h2-->
                 <legend>Dados Pessoais</legend>
                 <!-- criamos um 'label', elemento HTML responsável por adicionar um texto próximo da nossa tag input abaixo (tanto ao lado, ou acima) onde o atributo for é para representar a qual input html este mesmo label pertence (neste caso aqui, pertence ao input html com o atributo name preenchido com 'userName' (pois usamos o mesmo valor do atributo 'name' do input html que queremos que o label pertença)-->
-                <label for="userName">Nome:</label>
+                <!-- obs: agora o 'for' do label aponta diretamente para o ID do input abaixo/dentro dele, permitindo uma melhor 'acessibilidade' para o usuário, logo, quando o usuário clicar no texto do label, no exemplo abaixo, caso o usuário clicar no texto 'Nome' ao invés de clicar diretamente no input a qual este texto pertence, o navegador já vai redirecionar para o input e o mesmo será selecionado (mesmo que ele não seja clicado e sim, o input dele) -->
+                <!-- obs2: o valor do for do label pode apontar tanto para o atributo 'name' quanto para o 'id' que o resultado será o mesmo descrito acima, porém, como boas práticas, manter a referência ao ID do input para ter uma 'separação de papéis'-->
+                <label for="name">Nome:</label>
                 <!-- atributo 'name' indica QUEM é este campo que estamos manipulando, é algo parecido com um 'id', poderemos localizar este input/saber de onde recebemos alguma informação por conta do valor deste atributo 'name' obs: sempre com nomes em inglês -->
-                <input type="text" name="userName" required>
+                <input type="text" name="userName" id="name" required>
                 <br>
                 <!-- forma resumida de utilizar o label + input, da maneira abaixo, envolvendo o input entre as tags do label, o for='nameDaSuaTagAqui' (como descrito no exemplo do input acima) é omitido, obs: nos dois exemplos aqui de label + for, ambos possuem um comportamento em comum: ao clicar no texto do label, o campo input recebe o foco -->
                 <label>
                     Idade:
                     <!-- informando que os valores mínimos e máximos deste input com nome de 'age' e permitindo apenas valores númericos pode ter é 12 e 100-->
-                    <input type="number" name="userAge" min="12" max="100" required>
+                    <input type="number" name="userAge" id="age" min="12" max="100" required>
                 </label>
                 <br>
                 <label>
                     Birth Date:
-                    <input type="date" name="birthDate">
+                    <input type="date" name="userBirthDate" id="birthDate" required>
                 </label>
                 <br>
                 <label>
                     Email:
-                    <input type="email" name="userEmail" required>
+                    <input type="email" name="userEmail" id="email" required>
                 </label>
                 <br>
                 <label>
                     <!-- tipo tel específico para telefone, atributo name do input já está associado ao label pelo fato do input estar dentro da abertura e fechamento do label e atributo novo (pattern == padrão) está indicando 2 coisas, onde a primeira é que só podemos utilizar numéros entre 0-9 (com [0-9]) e que o número máximo de caracteres permitido neste campo é 11 (em {11})-->
-                    <input type="tel" name="userPhoneNumber" pattern="[0-9]{14}" placeholder="(11) 11111-1111">
+                    <input type="tel" name="userPhoneNumber" id="phoneNumber" pattern="[0-9]{14}" placeholder="(11) 11111-1111">
                 </label>
                 <br>
                 <label>
                     Upload de foto
                     <!-- criando um input do tipo file (arquivo) e para definir o tipo de arquivo que é permitido enviar, usamos o atributo accept e colocamos o valor image e logo em seguida /* para indicar que é permitido QUALQUER tipo de imagem (.png .jpg, etc.)-->
-                    <input type="file" accept="image/*" name="userImage">
+                    <input type="file" accept="image/*" name="userImage" id="image" required>
                 </label>
             </fieldset>
 
@@ -70,17 +72,17 @@
                 <!-- texto ficando APÓS o input agora, pois o formato de exibição desejado agora é: input (bolinha de seleção que o tipo RADIO nos entrega) e depois o texto-->
                 <!-- tag value permite que seja atribuito um VALOR diretamente à aquele campo, logo, quando for acionado o botão do tipo submit deste formulário e o input abaixo do tipo radio estiver SELECIONADO, o valor que será passado para o backend/URL será: userGender = Feminino, caso tenha ouro valor, será passado o outro valor (userGender, pois é o name deste input abaixo) -->
                 <label>
-                    <input type="radio" name="userGender" value="Feminino">
+                    <input type="radio" name="userGender" id="fem" value="Feminino">
                     Feminino
                 </label>
 
                 <label>
-                    <input type="radio" name="userGender" value="Masculino">
+                    <input type="radio" name="userGender" id="masc" value="Masculino">
                     Masculino
                 </label>
 
                 <label>
-                    <input type="radio" name="userGender" value="NotInformed">
+                    <input type="radio" name="userGender" id="notInformed" value="NotInformed">
                     Prefino não informar
                 </label>
 
@@ -89,7 +91,7 @@
                 <label>
                     Estado Civil:
                     <!-- lista suspensa (pois é uma 'lista flutuante) que o select nos permite construir-->
-                    <select name="maritalStatus" id="maritalStatus">
+                    <select name="userMaritalStatus" id="maritalStatus">
                         <!-- texto que será apresentado, meramente ilustrativo para induzir o usuário a clicar aqui e selecionar uma das opções que consideramos 'válidas' (casado, solteiro...), caso ele deixe marcado nesta 'opção' com o atributo value em 'notInformed' seja enviada por este formulário quando o botão do tipo submit for clicado no final do formulário, saberemos que o usuário não colocou a opção desejada e faremos o tratamento disso no back-end e devolveremos uma resposta para o front -->
                         <option value="notInformed">Selecione...</option>
                         <option value="casado">Casado</option>
@@ -101,7 +103,7 @@
 
                 <label>
                     Estado (UF):
-                    <select id="userState" name="userState" required>
+                    <select id="state" name="userState" required>
                         <!-- selected disabled diz que, após o usuário selecionar outra opção, ele não pode voltar para esta aqui, não pode selecionar esse 'option de instrução' que deixamos -->
                         <option value="" selected disabled>Selecione um estado</option>
                         <option value="AC">Acre</option>
@@ -136,7 +138,7 @@
 
                 <label>
                     Cidade:
-                    <input type="text" name="city" max="20" required>
+                    <input type="text" name="userCity" id="city" max="20" required>
                 </label>
             </fieldset>
 
@@ -144,25 +146,24 @@
                 <legend>
                     Hábitos
                 </legend>
-
                     <p>Redes Sociais:</p>
                 <label>
-                    <input type="checkbox" name="social" value="Instagram">
+                    <input type="checkbox" name="social" id="instagram" value="Instagram">
                     Instagram
                 </label>
                 <br>
                 <label>
-                    <input type="checkbox" name="social" value="Facebook">
+                    <input type="checkbox" name="social" id="facebook" value="Facebook">
                     Facebook
                 </label>
                 <br>
                 <label>
-                    <input type="checkbox" name="social" value="LinkedIn">
+                    <input type="checkbox" name="social" id="linkedin" value="LinkedIn">
                     LinkedIn
                 </label>
                 <br>
                 <label>
-                    <input type="checkbox" name="social" value="X">
+                    <input type="checkbox" name="social" id="x" value="X">
                     X
                 </label>
             </fieldset>
