@@ -100,7 +100,7 @@
                 </label>
 
                 <label>
-                    Estado (UF)
+                    Estado (UF):
                     <select id="userState" name="userState">
                         <!-- selected disabled diz que, após o usuário selecionar outra opção, ele não pode voltar para esta aqui, não pode selecionar esse 'option de instrução' que deixamos -->
                         <option value="" selected disabled>Selecione um estado</option>
@@ -132,6 +132,11 @@
                         <option value="SE">Sergipe</option>
                         <option value="TO">Tocantins</option>
                     </select>
+                </label>
+
+                <label>
+                    Cidade:
+                    <input type="text" name="city" max="20" required>
                 </label>
             </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
