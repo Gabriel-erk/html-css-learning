@@ -1,5 +1,47 @@
 <?php
+require_once 'src/Domain/Model/User.php';
+require_once 'src/Domain/Repository/UserRepository.php';
+require_once 'src/Infrastructure/Persistence/ConnectionCreator.php';
+require_once 'src/Infrastructure/Repository/UserPdoRepository.php';
 
+use Culturama\src\Domain\Model\User;
+use Culturama\src\Infrastructure\Persistence\ConnectionCreator;
+use Culturama\src\Infrastructure\Repository\UserPdoRepository;
+
+$connection = ConnectionCreator::createConnection();
+$userPdoRepository = new UserPdoRepository($connection);
+if ($_POST['create']) {
+    try {
+        // aqui foram realizadas 3 validações (se o campo age é um inteiro, se o campo email é um e-mail e se o campo imageUrl é de fato uma url, seria possível e o ideal era realizarmos uma validação de todos os campos aqui presentes, validar caracteres, formato que foi enviado (como, por exemplo, número de telefone, se não foi enviado no formato correto ou se não tem os caracteres suficientes, se o campo nome possui os caracteres suficientes, etc. pois como vimos com o instrutor, a validação é sempre no back-end, pois, as informações podem ser facilmente manipuladas no front-end para não serem enviadas de acordo com as validações que ele mesmo impôs, manobra que não é possível no back-end, diferente do front, os dados precisam de seguir as regras do back-end, podemos até receber informações de outras fontes como o front, mas nunca a deixaremos PASSAR para o banco (coisa que é fácil de burlar no front, pode-se enviar informações de diferentes lugares e burlar validações de caracteres e etc.)) porém, este processo de maneira manual seria bem trabalhoso, ainda mais depois que eu vi como isso é fácil com Laravel, mas fica aqui de aprendizado e de conhecimento de que é, sim, possível realizar essas validações
+        if (filter_input($_POST['age'], FILTER_VALIDATE_INT) && filter_input($_POST['email'], FILTER_VALIDATE_EMAIL) && filter_input($_POST['imageUrl'], FILTER_VALIDATE_URL)) {
+            $user = new User(
+                    $_POST['id'],
+                    $_POST['name'],
+                    $_POST['age'],
+                    new DateTimeImmutable($_POST['birth_date']),
+                    $_POST['email'],
+                    $_POST['phoneNumber'],
+                    $_POST['imageUrl'],
+                    $_POST['gender'],
+                    $_POST['marital_status'],
+                    $_POST['state'],
+                    $_POST['city']
+            );
+            if ($userPdoRepository->insert($user)) {
+                header('Location: /?sucesso=true');
+                // se não matarmos a execução do programa aqui, ele vai continuar rodando mesmo fazendo o redirecionamento para outra página na linha acima
+                exit();
+            }
+        }
+
+        header('Location: /?sucesso=0');
+        exit();
+    } catch (Exception $e) {
+        $message = $e->getMessage();
+        header("Location: /?erro=$message");
+        exit();
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -179,7 +221,7 @@
                 </label>
             </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
-            <button type="submit">Enviar</button>
+            <button type="submit" name="create">Enviar</button>
         </form>
     </section>
 </main>
