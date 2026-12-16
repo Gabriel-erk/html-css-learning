@@ -1,6 +1,6 @@
 <?php
 
-namespace Culturama\Src\Infrastructure\Persistence;
+namespace Culturama\src\Infrastructure\Persistence;
 
 use PDO;
 

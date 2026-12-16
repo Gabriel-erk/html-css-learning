@@ -1,6 +1,6 @@
 <?php
 
-namespace Culturama\Src\Domain\Repository;
+namespace Culturama\src\Domain\Repository;
 
 use Culturama\Src\Domain\Model\User;
 
@@ -12,7 +12,7 @@ interface UserRepository
      */
     public function index(): array;
 
-    public function findById(User $user): ?User;
+    public function findById(int $id): ?User;
 
     public function insert(User $user): bool;
 

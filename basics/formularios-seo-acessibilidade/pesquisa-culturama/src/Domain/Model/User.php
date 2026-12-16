@@ -1,6 +1,7 @@
 <?php
 
-namespace Culturama\Src\Domain\Model;
+namespace Culturama\src\Domain\Model;
+
 use DateTimeImmutable;
 
 class User
@@ -27,10 +28,10 @@ class User
      * @param string $imageUrl
      * @param string $gender
      * @param string $maritalStatus
-     * @param string $city
      * @param string $state
+     * @param string $city
      */
-    public function __construct(?int $id, string $name, int $age, DateTimeImmutable $birthDate, string $email, ?string $phoneNumber, string $imageUrl, string $gender, string $maritalStatus, string $city, string $state)
+    public function __construct(?int $id, string $name, int $age, DateTimeImmutable $birthDate, string $email, ?string $phoneNumber, string $imageUrl, string $gender, string $maritalStatus, string $state, string $city)
     {
         $this->id = $id;
         $this->name = $name;
@@ -52,7 +53,9 @@ class User
 
     public function setId(?int $id): void
     {
-        $this->id = $id;
+        if (is_null($this->id)) {
+            $this->id = $id;
+        }
     }
 
     public function getName(): string

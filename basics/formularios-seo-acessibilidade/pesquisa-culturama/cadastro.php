@@ -1,3 +1,7 @@
+<?php
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <!-- cabeça da página, responsável por todas as configurações da página, aqui ficarão informações importantes para o navegador ex: configurações de fontes, arquivos externos (css, scss...) informações, que, na maioria das vezes, não são visíveis para os usuarios (vale exceções de tag title e tag link com relationship (atributo rel) de icon (rel=icon)-->
