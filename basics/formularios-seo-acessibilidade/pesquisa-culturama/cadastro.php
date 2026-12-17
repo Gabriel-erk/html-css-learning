@@ -217,7 +217,20 @@ if ($_POST['create']) {
                 <br>
                 <p>Estilo Musical:</p>
                 <label>
-                    <input type="text" name="userMusicStyle" id="musicStyle" required>
+                    <!-- atributo list possui como valor o ID da nossa lista de dados (datalist) que será usada para fazer autocomplete enquanto o usuário digita (caso digite algo, será sugerida uma opção para ele apenas dar tab na opção desejada) ou opções (como uma lista suspensa) para ele simplesmente escolher qual deseja-->
+                    <!--  -->
+                    <input list="styleTypes" type="text" name="userMusicStyle" id="musicStyle" required>
+                    <!-- tag HTML (marcador/html) abaixo chamado datalist é uma lista de dados que será relacionada ao input acima -->
+                    <!-- o atributo id aqui é um pouco diferente, ele será usado no atributo 'list' que será colocado no input (que eu quero referenciar, no caso o input da linha acima, com id = musicStyle, onde estarei basicamente dizendo para o input: use a lista de dados (datalist) com este id (id da datalist abaixo = 'styleTypes') para fazer autocomplete/sugestões (uma das principais funções do datalist é essa, fazer um autocomplete enquanto o usuário digita/dar opções para ele selecionar (as opções serão os dados que colocaremos entre a abertura e fechamento da tag HTML 'datalist' abaixo -->
+                    <datalist id="styleTypes">
+                        <!-- estrutura aqui semalhante a um select, porém, aqui não é necessário realizar um fechamento da tag option, pois não iremos escrever nada e só usaremos o atributo 'value' -->
+                        <option value="Rock">
+                        <option value="MPB">
+                        <option value="Pop">
+                        <option value="Samba">
+                        <option value="Sertanejo">
+                        <option value="R&B">
+                    </datalist>
                 </label>
             </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
