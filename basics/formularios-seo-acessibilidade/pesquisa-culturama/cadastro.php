@@ -235,27 +235,32 @@ if ($_POST['create']) {
             </fieldset>
 
             <fieldset>
-                <legend>Opiniões</legend>
+                <legend>Opinião</legend>
+                <p>O que você acha da qualidade do nosso serviço?</p>
                 <!-- radios de escolha única -->
                 <label>
                     Ótima
                     <input type="radio" name="userOpinion" id="opinion" value="Ótima">
                 </label>
+                <br>
                 <label>
                     Boa
                     <input type="radio" name="userOpinion" id="opinion" value="Boa">
                 </label>
+                <br>
                 <label>
                     Regular
                     <input type="radio" name="userOpinion" id="opinion" value="Regular">
                 </label>
+                <br>
                 <label>
                     Ruim
                     <input type="radio" name="userOpinion" id="opinion" value="Ruim">
                 </label>
-
+                <br>
                 <label>
-                    <textarea name="userCommentary" id="commentary"></textarea>
+                    Escreva a sua opinião:
+                    <textarea name="userCommentary" id="commentary" placeholder="Digite aqui..."></textarea>
                 </label>
             </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
