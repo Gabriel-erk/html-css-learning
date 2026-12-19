@@ -263,6 +263,18 @@ if ($_POST['create']) {
                     <textarea name="userCommentary" id="commentary" placeholder="Digite aqui..."></textarea>
                 </label>
             </fieldset>
+
+            <fieldset>
+                <legend>Confirmações</legend>
+                <label>
+                    <input type="checkbox" name="userLgpd" id="userLgpdTerm" value="accepted" required>
+                    Eu aceito participar da pesquisa
+                </label>
+                <label>
+                    <input type="checkbox" name="userGetResult" id="getResult" value="accepted">
+                    Desejo receber o resutado por e-mail
+                </label>
+            </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
             <button type="submit" name="create">Enviar</button>
         </form>
