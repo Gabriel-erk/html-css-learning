@@ -233,6 +233,31 @@ if ($_POST['create']) {
                     </datalist>
                 </label>
             </fieldset>
+
+            <fieldset>
+                <legend>Opiniões</legend>
+                <!-- radios de escolha única -->
+                <label>
+                    Ótima
+                    <input type="radio" name="userOpinion" id="opinion" value="Ótima">
+                </label>
+                <label>
+                    Boa
+                    <input type="radio" name="userOpinion" id="opinion" value="Boa">
+                </label>
+                <label>
+                    Regular
+                    <input type="radio" name="userOpinion" id="opinion" value="Regular">
+                </label>
+                <label>
+                    Ruim
+                    <input type="radio" name="userOpinion" id="opinion" value="Ruim">
+                </label>
+
+                <label>
+                    <textarea name="userCommentary" id="commentary"></textarea>
+                </label>
+            </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
             <button type="submit" name="create">Enviar</button>
         </form>
