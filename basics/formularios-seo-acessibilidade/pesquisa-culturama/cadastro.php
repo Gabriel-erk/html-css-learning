@@ -277,6 +277,8 @@ if ($_POST['create']) {
             </fieldset>
             <!-- neste button aplicamos o type submit, pois ele vai ENVIAR alguma coisa (neste caso, enviará as informações dos campos do formulário em que estamos agora-->
             <button type="submit" name="create">Enviar</button>
+            <!-- type reset literalmente RESETA/LIMPA as informações do formulário, ele remove todas as informações que foram preenchidas por um usuário, deixando todos os inputs preenchidos (textarea, text, number, checkbox, radio...) vazios, sem informações, pronto para ser preenchido novamente -->
+            <button type="reset" name="create">Limpar</button>
         </form>
     </section>
 </main>
