@@ -50,12 +50,20 @@ if ($_POST['create']) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--  maioria dos itens dentro da tag head == itens de configuração, abaixo estamos dizendo que a relação (no atributo rel == relationship) do link abaixo com a nossa página é de ícone, logo, o valor que estiver no nosso href (o que o caminho que ele estiver apontando retornar) será interpretado pelo navegador como o ÍCONE da nossa página  -->
+    <link rel="icon" href="img/culturama-favico.png">
+    <!-- Atributo relationship = preconnect nos diz: está sendo feita uma pré-conexão com a api do Google Fonts (como sabemos? Por conta do valor do href desta tag html link com o valor do atributo relationship = preconnect, já sabemos que está sendo feita uma pré-conexão, agora, com quem e aonde, é o valor do atributo href que vai dizer, e nesse caso, está dizendo que é uma api do google fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>Pesquisa Culturama</title>
 </head>
 <!-- body, onde todas as informações aqui presentes, serão vistas pelo usuário-->
 <body>
 <!-- cabeçalho da página -->
 <header>
+    <!--  a imagem abaixo não é de baixa qualidade, porém, quando se aumenta ela além do que foi programada para (por exemplo, o seu tamanho original é 400x200 e nós alteramos as medidas no css para 800x600), ela ficará 'estourada', em outras palavras, ele perderá qualidade -->
+    <img src="/img/logo-culturama.png" alt="logo culturama">
     <h1>Pesquisa Online</h1>
 </header>
 <main>
