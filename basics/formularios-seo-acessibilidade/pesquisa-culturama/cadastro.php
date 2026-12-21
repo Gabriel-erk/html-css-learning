@@ -52,9 +52,12 @@ if ($_POST['create']) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--  maioria dos itens dentro da tag head == itens de configuração, abaixo estamos dizendo que a relação (no atributo rel == relationship) do link abaixo com a nossa página é de ícone, logo, o valor que estiver no nosso href (o que o caminho que ele estiver apontando retornar) será interpretado pelo navegador como o ÍCONE da nossa página  -->
     <link rel="icon" href="img/culturama-favico.png">
-    <!-- Atributo relationship = preconnect nos diz: está sendo feita uma pré-conexão com a api do Google Fonts (como sabemos? Por conta do valor do href desta tag html link com o valor do atributo relationship = preconnect, já sabemos que está sendo feita uma pré-conexão, agora, com quem e aonde, é o valor do atributo href que vai dizer, e nesse caso, está dizendo que é uma api do google fonts  -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Atributo relationship = preconnect nos diz: está sendo feita uma pré-conexão com a api do Google Fonts (como sabemos? Por conta do valor do href desta tag html link com o valor do atributo relationship = preconnect, já sabemos que está sendo feita uma pré-conexão, agora, com quem e aonde, é o valor do atributo href que vai dizer, e nesse caso, está dizendo que é uma api do Google Fonts  -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!--  outra pré-conexão, porém, desta vez, com fontes gestáticas  -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!--  link de conexão com fonte + definição de relacionamento com a página == folha de estilos  -->
     <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>Pesquisa Culturama</title>
 </head>
