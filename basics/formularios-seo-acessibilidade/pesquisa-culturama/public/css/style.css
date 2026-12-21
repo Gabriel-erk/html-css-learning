@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    /* para que não haja a necessidade de realizarmos cálculos de espessuras de bordas, usaremos o atributo box-sizing com o valor border-box para que os cálculos de 'espessuras de bordas' sejam feitos automaticamente */
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f9f9f9;
+    /* adicione a fonte Work Sans e caso ela não exista por alguma razão, faça o fallback (ou seja, vá para outra fonte) para a fonte sans-serif */
+    font-family: 'Work Sans', sans-serif;
+}
+
+/* estilização da tag html main, vulgo: container (classe que é geralmente atribuida a essa tag) */
+main {
+    /* queremos que a tag html main ocupe 100% de largura */
+    width: 100%;
+    /* aqui definimos que a largura máxima deste elemento main é de 700px, para que (levando em conta que, acima, definimos a largura em 100% do dispositivo) caso a largura do dispositivo seja MAIOR que 700px, o tamanho máximo da tag html main seja apenas 700px (vai ser aplicado a tables e desktops, pois a largura de sua tela é maior que isso) */
+    max-width: 700px;
+    /* 0 diz que não queremos margem em cima e embaixo e auto diz que queremos que as laterais (right and left) sejam calculadas AUTOMATICAMENTE, o que fará com que seja centralizado (por padrão) */
+    /* usado para centralizar elementos inline (de linha) */
+    margin: 0 auto;
+}
+
+header {
+    /* forma de centralização usada para elementos block (elementos que possuem largura/altura apenas do espaço que ocupam) como dentro do header que está sendo estilizado agora: tags de texto e imagem (onde sua largura/tamanho é alterada conforme seu conteúdo) */
+    text-align: center;
+    margin-bottom: 20px;
+}

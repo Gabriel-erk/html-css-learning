@@ -58,18 +58,19 @@ if ($_POST['create']) {
     <!--  outra pré-conexão, porém, desta vez, com fontes gestáticas  -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!--  link de conexão com fonte + definição de relacionamento com a página == folha de estilos  -->
-    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
     <title>Pesquisa Culturama</title>
 </head>
 <!-- body, onde todas as informações aqui presentes, serão vistas pelo usuário-->
 <body>
-<!-- cabeçalho da página -->
-<header>
-    <!--  a imagem abaixo não é de baixa qualidade, porém, quando se aumenta ela além do que foi programada para (por exemplo, o seu tamanho original é 400x200 e nós alteramos as medidas no css para 800x600), ela ficará 'estourada', em outras palavras, ele perderá qualidade -->
-    <img src="/img/logo-culturama.png" alt="logo culturama">
-    <h1>Pesquisa Online</h1>
-</header>
 <main>
+    <!-- cabeçalho da página -->
+    <header>
+        <!--  a imagem abaixo não é de baixa qualidade, porém, quando se aumenta ela além do que foi programada para (por exemplo, o seu tamanho original é 400x200 e nós alteramos as medidas no css para 800x600), ela ficará 'estourada', em outras palavras, ele perderá qualidade -->
+        <img src="/img/logo-culturama.png" alt="logo culturama">
+        <h1>Pesquisa Online</h1>
+    </header>
     <section>
         <!-- sintaxe padrão de quando se usa a tag form: campo (input, textarea...) e botão de enviar (button type submit)-->
         <!-- atributo da tag html form 'action' recebe uma URL como valor, que é o destino para onde os dados preenchidos no formulário abaixo serão enviados (ex laravel: enviarei para uma URL que irá disparar o método store do meu controller  -->
