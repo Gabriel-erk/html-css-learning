@@ -3,5 +3,8 @@
       "psr-4":{
         "Culturama\\src\\": "src/"
       }
-    }
+    },
+  "require": {
+    "ext-pdo": "*"
+  }
 }
