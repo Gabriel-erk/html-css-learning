@@ -9,4 +9,6 @@ interface Controller
     public function store(): void;
 
     public function update(): void;
+
+    public function destroy(): void;
 }

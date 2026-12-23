@@ -23,7 +23,36 @@ main {
 }
 
 header {
+
     /* forma de centralização usada para elementos block (elementos que possuem largura/altura apenas do espaço que ocupam) como dentro do header que está sendo estilizado agora: tags de texto e imagem (onde sua largura/tamanho é alterada conforme seu conteúdo) */
     text-align: center;
     margin-bottom: 20px;
+}
+
+img {
+    width: 100px;
+}
+
+h1 {
+    font-family: 'Fjalla One', sans-serif;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+fieldset {
+    padding: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 18px;
+    /* sem espaçamento em cima e embaixo, porém 5px nas laterais */
+    padding: 0 5px;
 }
