@@ -56,3 +56,21 @@ legend {
     /* sem espaçamento em cima e embaixo, porém 5px nas laterais */
     padding: 0 5px;
 }
+
+input, select, textarea {
+    /* adicionando em nossos campos de input/seleção de dados o atributo width: 100% que diz: ocupe 100% da largura da caixa pai, assim, o texto (label) relacionado a ele fica acima do input/seleção de dados e o input ocupando a linha inteira para o usuário digitar*/
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+}
