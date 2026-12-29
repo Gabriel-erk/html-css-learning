@@ -12,7 +12,7 @@
         <!-- método de envio GET, pega os dados do formulário e os insere na URL, então, por exemplo, caso o formulário abaixo tenha um input com o atributo 'name' com o valor de 'email', ao preencher este input com um valor e clicar em submit, este 'name' (==email) juntamente do valor alocado no campo vai parar na URL do site-->
         <!-- método de envio POST é enviado em formato de cabeçalho/array associativo e não fica exposto na URL-->
         <!-- enctype='multipart/form-data' diz que nesse formulário estarei trabalhando com envio de arquivos -->
-        <form action="" method="get" enctype="multipart/form-data">
+        <form action="" method="post" enctype="multipart/form-data">
             <!-- semântica com formulários (semântica == quando queremos DIZER alguma coisa, quando queremos comunicar algo para o navegador e os mecanismos de buscas relacionados ao mesmo, e aqui, explicarei sobre o que a tag semântica fieldset faz)-->
             <!-- fieldset diz para o navegador que dentro da abertura e fechamento da suas tags estará começando um CONJUNTO de elementos/conjunto sobre determinado assunto que começara na ABERTURA dessa tag html semântica chamada fieldset, que quer dizer: esses inputs um abaixo do outro (conjunto) dentro de fieldset possuem RELAÇÃO SEMÂNTICA (relação de SIGNIFICADO, ou seja, o significado de cada campo aqui está conectado com o outro campo, pois todos eles pertencem a uma única Entidade/Model (Usuário))  -->
             <!-- obs: gerará uma 'borda' em volta dos inputs dentro deste fieldset -->
@@ -78,7 +78,7 @@
 
                 <label>
                     <input type="radio" name="userGender" id="notInformed" value="NotInformed">
-                    Prefino não informar
+                    Prefiro não informar
                 </label>
 
                 <br>
